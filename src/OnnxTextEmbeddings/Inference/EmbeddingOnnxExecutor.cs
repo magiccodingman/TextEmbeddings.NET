@@ -5,7 +5,7 @@ using OnnxModelRuntime;
 namespace OnnxTextEmbeddings;
 
 /// <summary>
-/// The embedding-specific boundary intentionally left in this package. OnnxModelRuntime.NET owns session hosting,
+/// The embedding-specific boundary intentionally left in this package. ModelRuntime.NET owns session hosting,
 /// queueing, scheduling and recovery; this adapter owns the sentence-embedding tensor contract and output meaning.
 /// </summary>
 internal sealed class EmbeddingOnnxExecutor : IOnnxModelExecutor<TokenizedModelInput, float[]>

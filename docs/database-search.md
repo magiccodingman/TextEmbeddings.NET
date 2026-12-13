@@ -1,6 +1,6 @@
 # Database-native semantic, lexical, and hybrid search
 
-OnnxTextEmbeddings.NET keeps search meaning in core while allowing PostgreSQL, SQLite, and SQL Server/Azure SQL to perform broad retrieval with their native vector and full-text engines.
+TextEmbeddings.NET keeps search meaning in core while allowing PostgreSQL, SQLite, and SQL Server/Azure SQL to perform broad retrieval with their native vector and full-text engines.
 
 ```text
 portable + provider-specific prefilters
@@ -28,10 +28,10 @@ Lexical ranking is deliberately provider-native. Only SQLite and the in-memory e
 
 | Backend | Package | Semantic | Lexical |
 |---|---|---|---|
-| In memory | `OnnxTextEmbeddings.NET` | managed cosine + DefaultV1 | `BM25-v1` |
-| PostgreSQL | `OnnxTextEmbeddings.NET.PgVector` | pgvector | `tsvector` + `ts_rank_cd`/`ts_rank` |
-| SQLite | `OnnxTextEmbeddings.NET.SqliteVec` | sqlite-vec `vec0` | FTS5 `bm25()` |
-| SQL Server 2025 / Azure SQL | `OnnxTextEmbeddings.NET.SqlServer` | `VECTOR_DISTANCE` / optional vector search | `FREETEXTTABLE` / `CONTAINSTABLE` |
+| In memory | `TextEmbeddings.NET` | managed cosine + DefaultV1 | `BM25-v1` |
+| PostgreSQL | `TextEmbeddings.NET.PgVector` | pgvector | `tsvector` + `ts_rank_cd`/`ts_rank` |
+| SQLite | `TextEmbeddings.NET.SqliteVec` | sqlite-vec `vec0` | FTS5 `bm25()` |
+| SQL Server 2025 / Azure SQL | `TextEmbeddings.NET.SqlServer` | `VECTOR_DISTANCE` / optional vector search | `FREETEXTTABLE` / `CONTAINSTABLE` |
 
 Plain SQLite remains valid generic persistence. sqlite-vec is the official SQLite-native vector integration; FTS5 provides its native lexical half.
 

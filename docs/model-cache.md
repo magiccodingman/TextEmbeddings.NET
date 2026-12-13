@@ -1,6 +1,6 @@
 # Model artifacts, cache, and updates
 
-OnnxTextEmbeddings.NET now delegates generic artifact acquisition/cache mechanics to the reusable `ModelArtifacts.NET` NuGet package while retaining all embedding-specific validation and identity policy.
+TextEmbeddings.NET now delegates generic artifact acquisition/cache mechanics to the reusable `ModelArtifacts.NET` NuGet package while retaining all embedding-specific validation and identity policy.
 
 ## Ownership
 
@@ -20,7 +20,7 @@ atomic promotion/discard
 cleanup
 ```
 
-OnnxTextEmbeddings.NET owns:
+TextEmbeddings.NET owns:
 
 ```text
 Jasper/custom source presets
@@ -83,7 +83,7 @@ These are intentionally different responsibilities.
 
 `ArtifactFingerprint` belongs to ModelArtifacts.NET and identifies the selected acquired files/content.
 
-`EmbeddingSpaceFingerprint` belongs to OnnxTextEmbeddings.NET and is persisted with vectors to answer a stronger question: can these vectors legitimately be compared?
+`EmbeddingSpaceFingerprint` belongs to TextEmbeddings.NET and is persisted with vectors to answer a stronger question: can these vectors legitimately be compared?
 
 The v2 identity contract includes canonical asset paths and bytes, the selected ONNX graph and tokenizer, and the effective preprocessing/output contract. This intentionally changes identities. Existing v1 vectors must be rebuilt or migrated only through a separately proven equivalence procedure; never relabel them automatically. `EmbeddingSpaceIdentityVersion` remains 2 for reduced vectors whose derived fingerprint is an opaque hash. See [lifecycle and identity migration](embedding-lifecycle-and-identity.md).
 

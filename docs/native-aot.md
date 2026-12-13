@@ -1,6 +1,6 @@
 # Native AOT compatibility
 
-`OnnxTextEmbeddings.NET` declares `IsAotCompatible=true` and treats Native AOT support as a continuously tested compatibility promise.
+`TextEmbeddings.NET` declares `IsAotCompatible=true` and treats Native AOT support as a continuously tested compatibility promise.
 
 This does **not** mean the normal NuGet library is precompiled native code. A .NET application can consume the same package normally, while an application choosing Native AOT can publish the complete application ahead of time.
 

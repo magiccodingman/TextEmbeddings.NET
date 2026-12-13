@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_REPOSITORIES = {"magiccodingman/ModelArtifacts.NET", "magiccodingman/OnnxModelRuntime.NET"}
+ALLOWED_REPOSITORIES = {"magiccodingman/ModelArtifacts.NET", "magiccodingman/ModelRuntime.NET"}
 
 
 def run(*arguments: str, cwd: Path | None = None, capture: bool = False) -> str:

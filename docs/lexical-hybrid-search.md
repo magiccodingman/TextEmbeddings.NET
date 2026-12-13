@@ -1,6 +1,6 @@
 # Lexical, BM25, hybrid, and advanced search
 
-OnnxTextEmbeddings.NET supports semantic retrieval, lexical retrieval, or arbitrary combinations of both. The simple APIs remain available, but advanced callers can build a `SearchQuery` with global filters, stage-specific filters, weighted fields, independent candidate budgets, and reciprocal-rank fusion.
+TextEmbeddings.NET supports semantic retrieval, lexical retrieval, or arbitrary combinations of both. The simple APIs remain available, but advanced callers can build a `SearchQuery` with global filters, stage-specific filters, weighted fields, independent candidate budgets, and reciprocal-rank fusion.
 
 The core rule is:
 

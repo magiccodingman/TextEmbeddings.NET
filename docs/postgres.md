@@ -3,7 +3,7 @@
 Install the optional adapter when PostgreSQL-native semantic, lexical, or hybrid search is useful:
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET.PgVector
+dotnet add package TextEmbeddings.NET.PgVector
 ```
 
 The core package remains free of PostgreSQL dependencies.

@@ -8,10 +8,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $expectedIds = @(
-    'OnnxTextEmbeddings.NET',
-    'OnnxTextEmbeddings.NET.PgVector',
-    'OnnxTextEmbeddings.NET.SqliteVec',
-    'OnnxTextEmbeddings.NET.SqlServer'
+    'TextEmbeddings.NET',
+    'TextEmbeddings.NET.PgVector',
+    'TextEmbeddings.NET.SqliteVec',
+    'TextEmbeddings.NET.SqlServer'
 )
 
 foreach ($id in $expectedIds) {
@@ -37,6 +37,14 @@ foreach ($id in $expectedIds) {
         if (-not $metadata.icon -or [string]$metadata.icon -ne '128x128_compressed.png') { throw "$package is missing package icon metadata." }
         if (-not (Test-Path (Join-Path $temp 'README.md'))) { throw "$package does not contain README.md." }
         if (-not (Test-Path (Join-Path $temp '128x128_compressed.png'))) { throw "$package does not contain the package icon." }
+
+        foreach ($dependency in @($metadata.dependencies.group.dependency)) {
+            if (-not $dependency) { continue }
+            if ([string]$dependency.id -match '^Onnx(ModelRuntime|TextEmbeddings)\.NET(?:\.|$)' -or
+                [string]$dependency.version -match '-(?:review|dai[0-9]+)\.') {
+                throw "$package contains superseded or research dependency '$($dependency.id) $($dependency.version)'."
+            }
+        }
 
         $modelWeights = Get-ChildItem $temp -Recurse -File | Where-Object {
             $_.Extension -in '.onnx', '.safetensors', '.gguf', '.bin' -and $_.FullName -notmatch '[\\/]lib[\\/]'

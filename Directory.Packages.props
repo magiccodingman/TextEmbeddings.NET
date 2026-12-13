@@ -2,12 +2,12 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <ModelArtifactsPackageVersion>0.1.1</ModelArtifactsPackageVersion>
-    <OnnxModelRuntimePackageVersion>0.1.2</OnnxModelRuntimePackageVersion>
+    <OnnxModelRuntimePackageVersion>0.1.3</OnnxModelRuntimePackageVersion>
   </PropertyGroup>
   <Import Project=".artifacts/review-dependencies/Versions.props" Condition="'$(UseReviewStackPackages)' == 'true'" />
   <ItemGroup>
     <PackageVersion Include="ModelArtifacts.NET" Version="$(ModelArtifactsPackageVersion)" />
-    <PackageVersion Include="OnnxModelRuntime.NET" Version="$(OnnxModelRuntimePackageVersion)" />
+    <PackageVersion Include="ModelRuntime.NET" Version="$(OnnxModelRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.28.0" />
     <PackageVersion Include="Tokenizers.HuggingFace" Version="3.23.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.10" />

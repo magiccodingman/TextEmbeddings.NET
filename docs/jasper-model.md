@@ -1,11 +1,11 @@
 # Why Jasper Token Compression 600M is the default model
 
-OnnxTextEmbeddings.NET defaults to **Jasper Token Compression 600M** because its architecture and measured CPU behavior line up unusually well with the goals of this project: strong local embeddings, practical CPU inference, long document chunks, small deployment footprints, and no separate embedding server.
+TextEmbeddings.NET defaults to **Jasper Token Compression 600M** because its architecture and measured CPU behavior line up unusually well with the goals of this project: strong local embeddings, practical CPU inference, long document chunks, small deployment footprints, and no separate embedding server.
 
 This document separates two kinds of evidence:
 
 - **Upstream model facts** from the Jasper model card and technical report.
-- **Project measurements and observations** from the ONNX exports used by OnnxTextEmbeddings.NET.
+- **Project measurements and observations** from the ONNX exports used by TextEmbeddings.NET.
 
 The upstream model is [`infgrad/Jasper-Token-Compression-600M`](https://huggingface.co/infgrad/Jasper-Token-Compression-600M). The technical report is [`Jasper-Token-Compression-600M Technical Report`](https://arxiv.org/abs/2511.14405).
 
@@ -108,7 +108,7 @@ Local project testing found the following practical pattern when comparing Jaspe
 
 That observation matches the upstream training limitation: Jasper's authors state that they only distilled text up to **1024 tokens** and expect degradation beyond that length.
 
-For that reason, OnnxTextEmbeddings.NET deliberately uses **1024 tokens as the default document-chunk and query ceiling** for Jasper.
+For that reason, TextEmbeddings.NET deliberately uses **1024 tokens as the default document-chunk and query ceiling** for Jasper.
 
 This is a quality-oriented default, not a claim that the runtime is incapable of longer input. The API supports per-call overrides, but 1024 is the point where the project's measurements and the upstream training regime agree that the model remains in its strongest operating range.
 
@@ -218,7 +218,7 @@ For this project's target environment, Dynamic INT8 gives the best overall balan
 - a practical roughly **1.25–1.5 GB** model-process budget;
 - unusually good compute scaling as document chunks get longer.
 
-That combination is why Jasper felt unusually close to the ideal model for OnnxTextEmbeddings.NET: it is small enough to deploy casually, fast enough to make CPU-only embedding practical, and its token-compression architecture specifically attacks the long-input cost that often makes document embedding expensive.
+That combination is why Jasper felt unusually close to the ideal model for TextEmbeddings.NET: it is small enough to deploy casually, fast enough to make CPU-only embedding practical, and its token-compression architecture specifically attacks the long-input cost that often makes document embedding expensive.
 
 The main compromise is also well understood: quality becomes less trustworthy once input length moves substantially beyond the model's 1024-token training regime. The library addresses that by preferring high-quality <=1024-token chunks rather than simply pushing more context through one embedding call.
 
