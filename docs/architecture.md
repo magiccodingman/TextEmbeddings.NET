@@ -7,13 +7,13 @@ ModelArtifacts.NET
   source resolution / download / staging / cache / verification / promotion
               │
               ▼
-OnnxTextEmbeddings.NET embedding policy
+TextEmbeddings.NET embedding policy
   Jasper/custom model selection
   required files + embedding-space identity
   tokenizer + chunking + tensor contract + pooling/normalization
               │
               ▼
-OnnxModelRuntime.NET
+ModelRuntime.NET
   InferenceSession hosting / bounded queue / concurrency / scheduling / recovery
               │
               ▼
@@ -31,15 +31,15 @@ versioned TextEmbedding / QueryEmbedding
 The ownership rule is intentionally simple:
 
 - **ModelArtifacts.NET owns files.**
-- **OnnxModelRuntime.NET owns generic ONNX execution orchestration.**
-- **OnnxTextEmbeddings.NET owns what an embedding model means and how search results mean something.**
+- **ModelRuntime.NET owns generic ONNX execution orchestration.**
+- **TextEmbeddings.NET owns what an embedding model means and how search results mean something.**
 - **Database adapters own provider-native retrieval mechanics.**
 
 ## Model acquisition ownership
 
 `ModelArtifacts.NET` owns revision resolution, explicit artifact selection, download retries, transfer integrity, staging, cross-process cache locking, candidate snapshots, offline fallback, atomic promotion/discard, and cleanup.
 
-OnnxTextEmbeddings.NET still owns embedding-specific policy: Jasper presets, which model/tokenizer file is required, interpretation of `onnx-text-embeddings.json`, token limits, tokenizer construction, model/tensor validation, and embedding-space identity.
+TextEmbeddings.NET still owns embedding-specific policy: Jasper presets, which model/tokenizer file is required, interpretation of `onnx-text-embeddings.json`, token limits, tokenizer construction, model/tensor validation, and embedding-space identity.
 
 A newly downloaded candidate is not promoted merely because its bytes verified. OnnxTextEmbeddings creates the tokenizer and `OnnxModelRuntime`, runs a real validation inference through the embedding tensor/pooling path, and only then calls `ArtifactManager.PromoteAsync`. A failed candidate can therefore be discarded while the previous known-good snapshot stays current.
 
@@ -61,7 +61,7 @@ L2 normalization
 embedding dimension observation
 ```
 
-`OnnxModelRuntime.NET` owns the generic machinery around that adapter: `InferenceSession` creation/disposal, one bounded global queue, per-instance concurrency, least-loaded scheduling, failure classification, draining/recovery, one-time recoverable retries, memory-pressure behavior, and runtime diagnostics.
+`ModelRuntime.NET` owns the generic machinery around that adapter: `InferenceSession` creation/disposal, one bounded global queue, per-instance concurrency, least-loaded scheduling, failure classification, draining/recovery, one-time recoverable retries, memory-pressure behavior, and runtime diagnostics.
 
 Existing public inference option names remain stable and map directly into `OnnxModelRuntimeOptions`.
 
@@ -117,13 +117,13 @@ optional post-filter
 Official adapters:
 
 ```text
-OnnxTextEmbeddings.NET.PgVector
+TextEmbeddings.NET.PgVector
   pgvector + PostgreSQL full text
 
-OnnxTextEmbeddings.NET.SqliteVec
+TextEmbeddings.NET.SqliteVec
   sqlite-vec + FTS5 BM25
 
-OnnxTextEmbeddings.NET.SqlServer
+TextEmbeddings.NET.SqlServer
   SQL Server/Azure SQL VECTOR + Full-Text Search
 ```
 
@@ -141,7 +141,7 @@ A direct `TextEmbedding` may carry deterministic `DimensionReduction` metadata. 
 
 Core remains Native AOT compatible. The separate non-NuGet `OnnxTextEmbeddings.Native` facade publishes the managed implementation as a Native AOT shared library with a stable C ABI.
 
-The native embedding facade continues to expose an embedding-specific ABI. Its generic model hosting underneath is now supplied by the Native-AOT-compatible `OnnxModelRuntime.NET` managed dependency rather than a duplicated worker-pool implementation.
+The native embedding facade continues to expose an embedding-specific ABI. Its generic model hosting underneath is now supplied by the Native-AOT-compatible `ModelRuntime.NET` managed dependency rather than a duplicated worker-pool implementation.
 
 ## Storage boundary
 

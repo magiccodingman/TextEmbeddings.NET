@@ -1,6 +1,6 @@
 # SQLite persistence
 
-Plain SQLite remains a natural storage option for OnnxTextEmbeddings.NET because core records are storage-neutral.
+Plain SQLite remains a natural storage option for TextEmbeddings.NET because core records are storage-neutral.
 
 A simple portable schema can store the versioned vector envelope and complete embedding metadata:
 
@@ -25,7 +25,7 @@ For a small scoped working set, ordinary SQLite filters can select rows and core
 When the goal is to keep cosine/KNN candidate work inside SQLite rather than materializing a large vector working set in .NET, use the official sqlite-vec adapter:
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET.SqliteVec
+dotnet add package TextEmbeddings.NET.SqliteVec
 ```
 
 See [SQLite/sqlite-vec](sqlite-vec.md).

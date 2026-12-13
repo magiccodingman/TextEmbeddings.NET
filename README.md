@@ -6,20 +6,20 @@ Local, CPU-friendly text embeddings and lightweight semantic, lexical, and hybri
 
 **No Python. No embedding server. No Hugging Face CLI. No vector database required.** Install a NuGet package, register one service, and the default Jasper ONNX model is downloaded and cached automatically on first use.
 
-OnnxTextEmbeddings.NET is aimed at wikis, documentation, note apps, games, local tools, and other small-to-medium search workloads where running a separate AI/search stack would be ridiculous overhead.
+TextEmbeddings.NET is aimed at wikis, documentation, note apps, games, local tools, and other small-to-medium search workloads where running a separate AI/search stack would be ridiculous overhead.
 
 ## Install
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET
+dotnet add package TextEmbeddings.NET
 ```
 
 Optional database-native search integrations are separate packages, so core never drags in database dependencies you do not use:
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET.PgVector
-dotnet add package OnnxTextEmbeddings.NET.SqliteVec
-dotnet add package OnnxTextEmbeddings.NET.SqlServer
+dotnet add package TextEmbeddings.NET.PgVector
+dotnet add package TextEmbeddings.NET.SqliteVec
+dotnet add package TextEmbeddings.NET.SqlServer
 ```
 
 ## Five-minute start
@@ -121,9 +121,9 @@ DefaultV1       native rank
 
 | Package | Native semantic | Native lexical |
 |---|---|---|
-| `OnnxTextEmbeddings.NET.PgVector` | pgvector | `tsvector` + `ts_rank_cd` / `ts_rank` |
-| `OnnxTextEmbeddings.NET.SqliteVec` | sqlite-vec `vec0` | FTS5 `bm25()` |
-| `OnnxTextEmbeddings.NET.SqlServer` | SQL Server/Azure SQL vectors | Full-Text `FREETEXTTABLE` / `CONTAINSTABLE` |
+| `TextEmbeddings.NET.PgVector` | pgvector | `tsvector` + `ts_rank_cd` / `ts_rank` |
+| `TextEmbeddings.NET.SqliteVec` | sqlite-vec `vec0` | FTS5 `bm25()` |
+| `TextEmbeddings.NET.SqlServer` | SQL Server/Azure SQL vectors | Full-Text `FREETEXTTABLE` / `CONTAINSTABLE` |
 
 The database integrations deliberately do **not** reimplement semantic scoring in SQL. They retrieve plausible direct chunks, then the same `DefaultV1` implementation used by in-memory search applies chunk-length confidence, bounded supporting evidence, and semantic-field weights.
 
@@ -133,23 +133,23 @@ Plain SQLite remains valid generic persistence; **sqlite-vec is the official SQL
 
 ## Reusable infrastructure underneath
 
-OnnxTextEmbeddings.NET now consumes two reusable .NET 10 NuGet packages extracted from its original infrastructure:
+TextEmbeddings.NET now consumes two reusable .NET 10 NuGet packages extracted from its original infrastructure:
 
 ```text
 ModelArtifacts.NET
     acquisition / revisioning / downloads / staging / cache / verification / promotion
 
-OnnxModelRuntime.NET
+ModelRuntime.NET
     InferenceSession hosting / bounded queue / concurrency / scheduling / recovery
 ```
 
-They are transitive implementation dependencies of the core package; normal consumers still install/configure `OnnxTextEmbeddings.NET` exactly as before.
+They are transitive implementation dependencies of the core package; normal consumers still install/configure `TextEmbeddings.NET` exactly as before.
 
 The ownership boundary is intentional:
 
 - `ModelArtifacts.NET` owns generic files/artifact lifecycle but does not understand embeddings or ONNX execution.
-- `OnnxModelRuntime.NET` owns generic ONNX session orchestration but does not understand tokenizers, tensor meaning, pooling, or vectors.
-- `OnnxTextEmbeddings.NET` owns Jasper/custom embedding policy, tokenization/chunking, the embedding tensor contract, pooling/normalization, embedding-space identity, vector math, and search semantics.
+- `ModelRuntime.NET` owns generic ONNX session orchestration but does not understand tokenizers, tensor meaning, pooling, or vectors.
+- `TextEmbeddings.NET` owns Jasper/custom embedding policy, tokenization/chunking, the embedding tensor contract, pooling/normalization, embedding-space identity, vector math, and search semantics.
 
 A newly downloaded candidate is tokenizer + ONNX validated through a real inference call **before** it is promoted current. The previous known-good artifact/runtime remains active when an update candidate fails.
 
@@ -208,7 +208,7 @@ ConcurrentRequestsPerModel = Auto → 8
 
 Automatic concurrency is `ThreadsPerModel / 2`, minimum one, capped at **8**. Explicit positive `ConcurrentRequestsPerModel` values always win.
 
-The public options stay owned by OnnxTextEmbeddings.NET and map into `OnnxModelRuntime.NET` internally. Work is routed to the healthy instance with the fewest active requests, with rotating tie-breaking; failures are isolated/recovered per model instance.
+The public options stay owned by TextEmbeddings.NET and map into `ModelRuntime.NET` internally. Work is routed to the healthy instance with the fewest active requests, with rotating tie-breaking; failures are isolated/recovered per model instance.
 
 **Multiple model instances usually do not increase aggregate throughput on a normal CPU host.** Once one model instance is busy enough, the bottleneck is commonly somewhere in the shared CPU/memory subsystem—often memory bandwidth/cache/memory-controller or board-level throughput—not a shortage of model copies. `ModelInstanceCount > 1` exists for experimentation, unusual hardware/topologies, and future tuning work rather than as a general performance recommendation.
 
@@ -429,3 +429,7 @@ This library is intentionally not a RAG framework, vector database, ingestion pl
 ## License
 
 Apache-2.0.
+
+## Package migration
+
+Replace `OnnxTextEmbeddings.NET` with `TextEmbeddings.NET`, including the matching `.PgVector`, `.SqliteVec`, or `.SqlServer` suffix. Keep the existing namespaces. The package rename preserves the model and vector identity. Remove the superseded package references to avoid duplicate assemblies.
