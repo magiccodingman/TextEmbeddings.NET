@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>OnnxTextEmbeddings.NET.SqlServer</PackageId>
-    <Description>SQL Server 2025 and Azure SQL native vector semantic candidate search for OnnxTextEmbeddings.NET.</Description>
+    <PackageId>TextEmbeddings.NET.SqlServer</PackageId>
+    <Description>SQL Server 2025 and Azure SQL native vector semantic candidate search for TextEmbeddings.NET.</Description>
     <PackageTags>onnx;embeddings;semantic-search;sql-server;azure-sql;vector</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

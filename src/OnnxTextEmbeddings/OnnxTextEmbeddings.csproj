@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>OnnxTextEmbeddings.NET</PackageId>
+    <PackageId>TextEmbeddings.NET</PackageId>
     <Description>CPU-friendly ONNX text embeddings and lightweight semantic search for .NET.</Description>
     <PackageTags>onnx;embeddings;semantic-search;ai;machine-learning;cpu</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -15,9 +15,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="ModelArtifacts.NET" Condition="'$(UseLocalStackDependencies)' != 'true'" />
-    <PackageReference Include="OnnxModelRuntime.NET" Condition="'$(UseLocalStackDependencies)' != 'true'" />
+    <PackageReference Include="ModelRuntime.NET" Condition="'$(UseLocalStackDependencies)' != 'true'" />
     <ProjectReference Include="$(StackDependencyRoot)/ModelArtifacts.NET/src/ModelArtifacts/ModelArtifacts.csproj" Condition="'$(UseLocalStackDependencies)' == 'true'" />
-    <ProjectReference Include="$(StackDependencyRoot)/OnnxModelRuntime.NET/src/OnnxModelRuntime/OnnxModelRuntime.csproj" Condition="'$(UseLocalStackDependencies)' == 'true'" />
+    <ProjectReference Include="$(ModelRuntimeSourceRoot)/src/OnnxModelRuntime/OnnxModelRuntime.csproj" Condition="'$(UseLocalStackDependencies)' == 'true'" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime" />
     <PackageReference Include="Tokenizers.HuggingFace" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />

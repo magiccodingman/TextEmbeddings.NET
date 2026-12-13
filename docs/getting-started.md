@@ -3,7 +3,7 @@
 ## 1. Install and register
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET
+dotnet add package TextEmbeddings.NET
 ```
 
 ```csharp

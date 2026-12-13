@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>OnnxTextEmbeddings.NET.PgVector</PackageId>
-    <Description>PostgreSQL/pgvector native candidate search and conversion helpers for OnnxTextEmbeddings.NET.</Description>
+    <PackageId>TextEmbeddings.NET.PgVector</PackageId>
+    <Description>PostgreSQL/pgvector native candidate search and conversion helpers for TextEmbeddings.NET.</Description>
     <PackageTags>onnx;embeddings;semantic-search;pgvector;postgresql</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

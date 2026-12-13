@@ -3,10 +3,10 @@
   "defaultIncrement": "patch",
   "tagPrefix": "v",
   "packageIds": [
-    "OnnxTextEmbeddings.NET",
-    "OnnxTextEmbeddings.NET.PgVector",
-    "OnnxTextEmbeddings.NET.SqliteVec",
-    "OnnxTextEmbeddings.NET.SqlServer"
+    "TextEmbeddings.NET",
+    "TextEmbeddings.NET.PgVector",
+    "TextEmbeddings.NET.SqliteVec",
+    "TextEmbeddings.NET.SqlServer"
   ],
   "minimumVersion": "0.2.0"
 }

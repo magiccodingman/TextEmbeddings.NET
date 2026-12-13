@@ -3,7 +3,7 @@
 Install:
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET.SqlServer
+dotnet add package TextEmbeddings.NET.SqlServer
 ```
 
 The adapter targets SQL Server 2025 / Azure SQL native `VECTOR` operations while keeping final DefaultV1 ranking in core. It also supports SQL Server Full-Text Search and semantic + lexical hybrid plans.

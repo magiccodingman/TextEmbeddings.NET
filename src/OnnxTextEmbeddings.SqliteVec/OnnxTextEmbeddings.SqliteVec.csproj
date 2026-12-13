@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>OnnxTextEmbeddings.NET.SqliteVec</PackageId>
-    <Description>SQLite/sqlite-vec native semantic candidate search for OnnxTextEmbeddings.NET.</Description>
+    <PackageId>TextEmbeddings.NET.SqliteVec</PackageId>
+    <Description>SQLite/sqlite-vec native semantic candidate search for TextEmbeddings.NET.</Description>
     <PackageTags>onnx;embeddings;semantic-search;sqlite;sqlite-vec</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

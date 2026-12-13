@@ -1,6 +1,6 @@
 # Concurrency, load balancing, and recovery
 
-OnnxTextEmbeddings.NET keeps its public embedding-oriented inference options and diagnostics, but the generic session-hosting machinery is now supplied by the reusable `OnnxModelRuntime.NET` NuGet package.
+TextEmbeddings.NET keeps its public embedding-oriented inference options and diagnostics, but the generic session-hosting machinery is now supplied by the reusable `ModelRuntime.NET` NuGet package.
 
 The embedding package maps its existing options directly into `OnnxModelRuntimeOptions`, so this extraction is an ownership refactor rather than a new concurrency model.
 
@@ -24,7 +24,7 @@ It does **not** own queueing, scheduling, session lifecycle, or recovery.
 
 ## What OnnxModelRuntime owns
 
-`OnnxModelRuntime.NET` owns:
+`ModelRuntime.NET` owns:
 
 ```text
 InferenceSession creation/disposal
@@ -103,7 +103,7 @@ Model-specific validation/application exceptions are not classified as infrastru
 
 ## Public diagnostics compatibility
 
-`ITextEmbeddingService.ModelInfo` still exposes the embedding package's existing `ModelRuntimeInfo` / `ModelInstanceRuntimeInfo` records. They are projections of the generic runtime diagnostics so consumers are not forced to reference OnnxModelRuntime.NET types in their application API.
+`ITextEmbeddingService.ModelInfo` still exposes the embedding package's existing `ModelRuntimeInfo` / `ModelInstanceRuntimeInfo` records. They are projections of the generic runtime diagnostics so consumers are not forced to reference ModelRuntime.NET types in their application API.
 
 ```csharp
 var runtime = embeddingService.ModelInfo;

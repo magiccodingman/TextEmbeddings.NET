@@ -57,6 +57,16 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Reject development overrides
+        shell: bash
+        run: |
+          for flag in UseLocalStackDependencies UseReviewStackPackages; do
+            value="${!flag}"
+            if [[ -n "$value" && "$value" != false ]]; then
+              echo "Unexpected development override: $flag" >&2
+              exit 1
+            fi
+          done
       - name: Restore
         run: dotnet restore OnnxTextEmbeddings.slnx
       - name: Build
@@ -80,6 +90,16 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Reject development overrides
+        shell: bash
+        run: |
+          for flag in UseLocalStackDependencies UseReviewStackPackages; do
+            value="${!flag}"
+            if [[ -n "$value" && "$value" != false ]]; then
+              echo "Unexpected development override: $flag" >&2
+              exit 1
+            fi
+          done
       - name: Restore
         run: dotnet restore OnnxTextEmbeddings.slnx
       - name: Build packages

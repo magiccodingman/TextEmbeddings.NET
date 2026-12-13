@@ -1,6 +1,6 @@
 namespace OnnxTextEmbeddings;
 
-/// <summary>Embedding-facing projection of the generic OnnxModelRuntime.NET instance health model.</summary>
+/// <summary>Embedding-facing projection of the generic ModelRuntime.NET instance health model.</summary>
 public enum ModelInstanceHealth
 {
     Starting = 0,

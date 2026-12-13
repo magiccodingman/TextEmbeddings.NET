@@ -3,7 +3,7 @@
 Install:
 
 ```bash
-dotnet add package OnnxTextEmbeddings.NET.SqliteVec
+dotnet add package TextEmbeddings.NET.SqliteVec
 ```
 
 The adapter uses sqlite-vec `vec0` tables to keep broad KNN/cosine candidate search inside SQLite, then sends only the bounded candidates through core DefaultV1 reranking. The same package also supports SQLite FTS5 lexical search and semantic + lexical hybrid plans.
@@ -86,7 +86,7 @@ Use:
 StorageKind = SqliteVecStorageKind.Int8
 ```
 
-OnnxTextEmbeddings.NET's symmetric per-vector INT8 representation is a natural cosine fit because a positive per-vector scalar cancels during cosine normalization. The adapter passes the quantized coordinate bytes to sqlite-vec and core reranks the returned complete embedding records.
+TextEmbeddings.NET's symmetric per-vector INT8 representation is a natural cosine fit because a positive per-vector scalar cancels during cosine normalization. The adapter passes the quantized coordinate bytes to sqlite-vec and core reranks the returned complete embedding records.
 
 INT4 and FP16 do not map directly to sqlite-vec native storage in this adapter; convert to INT8 or FP32 for the native candidate column while retaining any preferred portable representation separately if needed.
 
@@ -123,7 +123,7 @@ See [Lexical, BM25, hybrid, and advanced search](lexical-hybrid-search.md) for t
 
 ## Version policy
 
-sqlite-vec is still pre-v1 upstream. For that reason its dependency and SQL behavior are isolated inside `OnnxTextEmbeddings.NET.SqliteVec` rather than exposed through core.
+sqlite-vec is still pre-v1 upstream. For that reason its dependency and SQL behavior are isolated inside `TextEmbeddings.NET.SqliteVec` rather than exposed through core.
 
 The project pins a tested sqlite-vec package version and runs real integration tests across supported desktop platforms. A future upstream breaking change can therefore be absorbed by the adapter instead of silently changing core contracts.
 

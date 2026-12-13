@@ -12,10 +12,12 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <RepositoryUrl>https://github.com/magiccodingman/OnnxTextEmbeddings.NET</RepositoryUrl>
+    <RepositoryUrl>https://github.com/magiccodingman/TextEmbeddings.NET</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <UseLocalStackDependencies Condition="'$(UseLocalStackDependencies)' == ''">false</UseLocalStackDependencies>
     <StackDependencyRoot Condition="'$(StackDependencyRoot)' == ''">$(MSBuildThisFileDirectory)..</StackDependencyRoot>
+    <ModelRuntimeSourceRoot Condition="'$(ModelRuntimeSourceRoot)' == '' And Exists('$(StackDependencyRoot)/ModelRuntime.NET/src/OnnxModelRuntime/OnnxModelRuntime.csproj')">$(StackDependencyRoot)/ModelRuntime.NET</ModelRuntimeSourceRoot>
+    <ModelRuntimeSourceRoot Condition="'$(ModelRuntimeSourceRoot)' == ''">$(StackDependencyRoot)/OnnxModelRuntime.NET</ModelRuntimeSourceRoot>
     <RestoreAdditionalProjectSources Condition="'$(UseReviewStackPackages)' == 'true'">$(RestoreAdditionalProjectSources);$(MSBuildThisFileDirectory).artifacts/review-dependencies/feed</RestoreAdditionalProjectSources>
     <Authors>Lance Wright</Authors>
     <Company>magiccodingman</Company>
