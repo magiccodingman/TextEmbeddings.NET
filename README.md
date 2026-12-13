@@ -1,4 +1,4 @@
-# OnnxTextEmbeddings.NET
+# TextEmbeddings.NET
 
 > **Engineering review branch:** see [implementation and handoff](docs/engineering-review-handoff.md) for the linked PRs, pinned dependency build, migration requirements, validation and remaining experiments. Embedding identity and portable text-filter semantics change in the planned 0.2.0 release.
 
